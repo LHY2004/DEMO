@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>进度跟踪 · 智学规划</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f0f4f9;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(21, 94, 239, 0.10);
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .icon-big {
+            font-size: 72px;
+            color: #155EEF;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #0a1e3c;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #6b7a8f;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 400px;
+            margin: 0 auto 28px auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #155EEF;
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 100px;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #0A3CB1;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            background: #eef4ff;
+            color: #155EEF;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 16px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon-big"><i class="fas fa-chart-line"></i></div>
+        <span class="coming-soon">🚧 开发中</span>
+        <h1>学习进度跟踪</h1>
+        <p>
+            此功能即将上线！<br />
+            未来你可以在这里查看学习计划的完成进度、每日打卡记录和AI调整建议。
+        </p>
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回首页
+        </a>
+    </div>
+
+</body>

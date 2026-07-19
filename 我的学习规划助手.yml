@@ -1,0 +1,391 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 我的学习规划助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.2.1@0924de1d15a8a35b0cc64ff396c68d5edddcfbc495a1e52ea57e8648434eff4b
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1782842429322-true-1782842467667-target
+      selected: false
+      source: '1782842429322'
+      sourceHandle: 'true'
+      target: '1782842467667'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1782842467667-source-1782843928939-target
+      selected: false
+      source: '1782842467667'
+      sourceHandle: source
+      target: '1782843928939'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1782841982488-source-1782842376498-target
+      source: '1782841982488'
+      sourceHandle: source
+      target: '1782842376498'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1782842376498-source-1782842429322-target
+      source: '1782842376498'
+      sourceHandle: source
+      target: '1782842429322'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1782842429322-false-1782847176362-target
+      source: '1782842429322'
+      sourceHandle: 'false'
+      target: '1782847176362'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - default: ''
+          hide: false
+          hint: ''
+          label: 你的学习目标是什么？
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: goal
+        - default: ''
+          hint: ''
+          label: 计划周期是多久？
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: time_cycle
+        - default: ''
+          hint: ''
+          label: 你目前的水平是？
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: level
+        - default: ''
+          hint: ''
+          label: 你每天可以投入多少时间？
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: daily_hours
+      height: 166
+      id: '1782841982488'
+      position:
+        x: -236.3833123877693
+        y: 291.99943622931653
+      positionAbsolute:
+        x: -236.3833123877693
+        y: 291.99943622931653
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.7-max
+          provider: langgenius/tongyi/tongyi
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 25e1ede7-70c8-49d3-af0f-736d65f63bc4
+          role: system
+          text: '【强制任务】你只做一件事：检查用户是否提供了以下四项信息。
+
+            四项信息：学习目标、学习周期、当前水平、每日可用时间。
+
+
+            【输出规则】（必须严格遵守，否则系统报错）
+
+            情况A - 如果四项信息都齐全：
+
+            输出格式必须为：INFO_COMPLETE: 目标：XXX；周期：XXX；水平：XXX；每日时间：XXX
+
+
+            情况B - 如果缺少任何一项：
+
+            只输出一句简短追问，每次只问缺少的1项，不要闲聊，不要自我介绍。
+
+
+            【现在开始执行】
+
+            用户输入的内容是：{{#sys.query#}}
+
+
+            请根据以上规则，直接输出结果，不要添加任何额外内容。'
+        selected: false
+        structured_output_enabled: false
+        title: LLM（信息收集与澄清）
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1782842376498'
+      position:
+        x: 328.4844856417771
+        y: 507.5057068769153
+      positionAbsolute:
+        x: 328.4844856417771
+        y: 507.5057068769153
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: f63babdc-f8d3-4c0a-9701-ddf205faeecb
+            value: INFO_COMPLETE
+            varType: string
+            variable_selector:
+            - '1782842376498'
+            - text
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 124
+      id: '1782842429322'
+      position:
+        x: 680.7558778993251
+        y: 957.0577379296569
+      positionAbsolute:
+        x: 680.7558778993251
+        y: 957.0577379296569
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.7-max
+          provider: langgenius/tongyi/tongyi
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: f19a211a-0f06-422d-9e72-049995e6d293
+          role: system
+          text: '你是一位资深教育专家，擅长制定个性化学习计划。
+
+
+            根据以下信息生成一份详细的学习计划：
+
+            - 学习目标：{{#1782841982488.goal#}}
+
+            - 学习周期：{{#1782841982488.time_cycle#}}
+
+            - 当前水平：{{#1782841982488.level#}}
+
+            - 每日可用时间：{{#1782841982488.daily_hours#}}
+
+
+            请严格按照以下Markdown格式输出：
+
+
+            ## 📚 学习计划总览
+
+            （一句话概括整体安排）
+
+
+            ## 📅 分阶段计划
+
+            | 阶段 | 时间 | 学习内容 | 检验方式 |
+
+            | :--- | :--- | :--- | :--- |
+
+            | 基础阶段 | 第1-?天 | xxx | xxx |
+
+            | 进阶阶段 | 第?-?天 | xxx | xxx |
+
+            | 冲刺阶段 | 第?-?天 | xxx | xxx |
+
+
+            ## 💡 学习建议
+
+            - 最佳学习时段建议
+
+            - 推荐2-3个学习资源
+
+            - 常见困难及应对策略'
+        selected: false
+        title: LLM 2(生成学习计划)
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1782842467667'
+      position:
+        x: 1236
+        y: 283
+      positionAbsolute:
+        x: 1236
+        y: 283
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1782842467667.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 103
+      id: '1782843928939'
+      position:
+        x: 1538
+        y: 283
+      positionAbsolute:
+        x: 1538
+        y: 283
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '您提供的信息还不完整，请重新开始对话，并告诉我：
+
+          1. 学习目标是什么？
+
+          2. 计划周期是多久？
+
+          3. 您目前的水平？
+
+          4. 每天可投入多少时间？'
+        selected: true
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 148
+      id: '1782847176362'
+      position:
+        x: 1327.9742333997476
+        y: 896.3295081137337
+      positionAbsolute:
+        x: 1327.9742333997476
+        y: 896.3295081137337
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -46.796633069628115
+      y: 156.7306705957336
+      zoom: 0.6299605693663174
+  rag_pipeline_variables: []

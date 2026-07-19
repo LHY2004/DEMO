@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>生成学习计划 · 智学规划</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f0f4f9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(21, 94, 239, 0.10);
+            overflow: hidden;
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, #155EEF 0%, #0A3CB1 100%);
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .top-bar .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 100px;
+            transition: background 0.2s ease;
+        }
+
+        .top-bar .back-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .top-bar .page-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 32px 40px 40px 40px;
+        }
+
+        .content h2 {
+            font-size: 22px;
+            color: #0a1e3c;
+            margin-bottom: 4px;
+        }
+
+        .content .sub {
+            color: #6b7a8f;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .content .tip-box {
+            background: #f8faff;
+            border-left: 4px solid #155EEF;
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #1a2634;
+        }
+
+        .content .tip-box i {
+            color: #155EEF;
+            margin-right: 8px;
+        }
+
+        .footer-credit {
+            text-align: center;
+            padding: 16px 0 8px 0;
+            font-size: 12px;
+            color: #b0c0d4;
+            border-top: 1px solid #eef2f7;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .top-bar {
+                padding: 16px 20px;
+            }
+            .content {
+                padding: 24px 20px 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ===== 顶部导航栏 ===== -->
+        <div class="top-bar">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+            <span class="page-title">📋 生成学习计划</span>
+            <span style="width:100px;"></span> <!-- 占位保持对称 -->
+        </div>
+
+        <!-- ===== 主体内容 ===== -->
+        <div class="content">
+            <h2>🧠 告诉我你的学习目标</h2>
+            <p class="sub">点击右下角气泡，输入你的目标、周期、基础和每日可用时间</p>
+
+            <div class="tip-box">
+                <i class="fas fa-lightbulb"></i>
+                <strong>示例：</strong>“我想用3个月从零基础学习Python数据分析，每天能学2小时”
+            </div>
+
+            <!-- ===== Dify 嵌入代码 ===== -->
+        <script>
+ window.difyChatbotConfig = {
+  token: 'yKZRik9vjcLrLmlK',
+  baseUrl: 'http://127.0.0.1',
+  inputs: {
+    // You can define the inputs from the Start node here
+    // key is the variable name
+    // e.g.
+    // name: "NAME"
+  },
+  systemVariables: {
+    // user_id: 'YOU CAN DEFINE USER ID HERE',
+    // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+  },
+  userVariables: {
+    // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+    // name: 'YOU CAN DEFINE USER NAME HERE',
+  },
+ }
+</script>
+<script
+ src="http://127.0.0.1/embed.min.js"
+ id="yKZRik9vjcLrLmlK"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+  }
+</style>
+
+            <div class="footer-credit">
+                <i class="fas fa-cube"></i> 由 Dify 提供 AI 能力
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
